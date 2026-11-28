@@ -41,33 +41,46 @@ Turnstile site key back between the quotes.
 
 Every area has its own page, linked from the "Areas" section of the home page and listed in `sitemap.xml` and `llms.txt`:
 
-| Page | Postcodes |
+| Page | Postcodes covered |
 |---|---|
-| `areas/south-tyneside/` | NE31–NE36, SR6 |
-| `areas/south-shields/` | NE33, NE34 |
+| `areas/south-tyneside/` | NE31, NE32, NE34, NE35, NE36, SR6 |
+| `areas/south-shields/` | NE34 |
 | `areas/jarrow/` | NE32 |
 | `areas/hebburn/` | NE31 |
 | `areas/cleadon/` | SR6 (Cleadon is SR6 7; Cleadon Park is NE34 and is on the South Shields page) |
 | `areas/boldon/` | NE35, NE36 |
 | `areas/washington/` | NE37, NE38 |
-| `areas/newcastle/` | NE1–NE7, NE12, NE13, NE15 |
-| `areas/sunderland/` | SR1–SR6 |
+| `areas/newcastle/` | NE7 |
+| `areas/sunderland/` | SR2, SR6 |
 | `areas/seaham/` | SR7 |
 | `areas/murton/` | SR7 (Murton is SR7 9) |
+| `areas/east-durham/` | DH6 |
 
-- `areas/area.css` and `areas/area.js` are shared by all the pages. The look is the same as the home page.
-- Each page shows its postcodes in the heading area, the page title and a table of the places in each postcode district.
-  The districts and places come from Royal Mail postcode district listings.
+- Each page shows its postcodes in the heading area, the page title and a table of the places in each postcode district. The
+  districts and places come from Royal Mail postcode district listings. Gutter and fascia jobs outside these postcodes are
+  "considered on request", and the pages and the home page say so.
+- Each page is self-contained: its styling and its small script are inside the page itself, so there is nothing else to download
+  but the photo, which keeps the pages quick to load. The fonts load in the background so they never hold up the page.
 - The special offer banner (set from Round Book) shows on the area pages too, and the "Get a free quote" buttons take the visitor
   to the home page's enquiry form with their area already chosen. Both use `enquiry-config.js` in the main folder, so there is
   nothing extra to set up. Without it, the buttons go to the contact box on the page.
-- The enquiry form's area list (the dropdown on the home page) is unchanged, so enquiries still arrive in Round Book with the
-  same area names.
-- **Check the postcode lists match where you really work**, especially Newcastle and Sunderland, which are big. Anything you
-  don't cover should be taken out of that page's table, its postcode badges and its page title.
+- The enquiry form's area list (the dropdown on the home page) now includes **East Durham**. Round Book (1.374 and later) has it
+  in its own list of areas as well.
+- The photo at the top of each page is a real photo of your work, or a before/after pair, from the `Images/` folder
+  (`on-the-job.webp` is the one on the home page, `work-*.webp` are the area page photos; `work-gutter-vacuum.webp` is on the East Durham and Murton pages). The photos have been resized and
+  compressed for the web and carry no location data. Only photos of real jobs are used. Don't add stock or AI-generated images next to
+  "Real jobs, real results".
+- Changing which postcodes a page covers means editing its postcode badges, its table, its page title and description, and its
+  mentions in `sitemap.xml`, `llms.txt` and the home page tiles.
 
 ## Change log
 
+- **2026-11-28** Coverage corrected to where you actually work: Newcastle NE7 only, South Shields NE34 only, Sunderland SR2 and
+  SR6 only (South Tyneside's page and tiles follow). Added an East Durham page (DH6), a tile and a form option for it. Your
+  photo is now the home page's main picture, and each area page has its own photo from your jobs (the gutter vacuum photo is on East Durham and Murton). Areas outside the list are
+  described as "gutter and fascia jobs considered on request" across the home page, the area pages, the FAQ and `llms.txt`.
+  Speed: each area page now carries its own styling and script (no separate files to wait for), fonts no longer block the first
+  paint, and the photos are small, compressed web files. The old shared `areas/area.css` and `areas/area.js` are gone.
 - **2026-11-27** Added a page for each area (11 in all) with its postcodes, and added the postcodes to the area tiles on the home
   page (the tiles now link to the pages). Sitemap and `llms.txt` list the new pages. The enquiry form can now start with an
   area already chosen (`?area=Jarrow`), which the area pages' quote buttons use.

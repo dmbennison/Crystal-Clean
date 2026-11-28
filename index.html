@@ -16,14 +16,15 @@
 <meta property="og:site_name" content="Crystal Clean Services">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="Crystal Clean Services | Window, Gutter & Fascia Cleaning">
-<meta property="og:description" content="Family business since 2008. Fully insured. Free quotes across South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham and Murton.">
+<meta property="og:description" content="Family business since 2008. Fully insured. Free quotes across South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham, Murton and East Durham.">
 <meta property="og:url" content="https://dmbennison.github.io/Crystal-Clean/">
 <meta property="og:image" content="https://dmbennison.github.io/Crystal-Clean/Images/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap"></noscript>
 
 <script type="application/ld+json">
 {
@@ -36,7 +37,7 @@
       "url": "https://dmbennison.github.io/Crystal-Clean/",
       "logo": "https://dmbennison.github.io/Crystal-Clean/Images/logo.png",
       "image": "https://dmbennison.github.io/Crystal-Clean/Images/social.jpg",
-      "description": "Family-run window cleaning, gutter cleaning and fascia and soffit cleaning business serving South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham and Murton since 2008. Fully insured.",
+      "description": "Family-run window cleaning, gutter cleaning and fascia and soffit cleaning business serving South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham, Murton and East Durham since 2008. Fully insured.",
       "telephone": "+447415085860",
       "email": "crystalcleanservs@gmail.com",
       "foundingDate": "2008",
@@ -55,7 +56,8 @@
         {"@type": "City", "name": "Seaham"},
         {"@type": "Place", "name": "Murton"},
         {"@type": "Place", "name": "Cleadon"},
-        {"@type": "Place", "name": "Boldon"}
+        {"@type": "Place", "name": "Boldon"},
+        {"@type": "Place", "name": "East Durham"}
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -78,7 +80,7 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Which areas do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "Crystal Clean Services covers South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham and Murton."}},
+        {"@type": "Question", "name": "Which areas do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "Crystal Clean Services covers South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham, Murton and East Durham. We also consider gutter and fascia cleaning jobs across most of the North East, so please ask."}},
         {"@type": "Question", "name": "How much does window cleaning cost?", "acceptedAnswer": {"@type": "Answer", "text": "Window cleaning starts from £10. The final price depends on the size and type of property, so we give a free quote first."}},
         {"@type": "Question", "name": "How much does gutter cleaning cost?", "acceptedAnswer": {"@type": "Answer", "text": "Gutter cleaning starts from £80. We clear gutters from the ground with a powerful vacuum system, so no ladders are needed on most homes."}},
         {"@type": "Question", "name": "How much does fascia cleaning cost?", "acceptedAnswer": {"@type": "Answer", "text": "Fascia cleaning starts from £70, depending on the size of the property and how much algae and staining there is."}},
@@ -138,6 +140,9 @@ nav a:hover{color:var(--sky)}
 .pair figure{margin:0;position:relative;border-radius:14px;overflow:hidden;background:var(--line)}
 .pair img{width:100%;height:auto}
 .hero .pair{grid-template-columns:1fr}
+.portrait{margin:0}
+.portrait img{width:100%;height:auto;border-radius:14px;background:var(--line)}
+@media(max-width:860px){.portrait{max-width:440px}}
 .hero .pair img{aspect-ratio:16/10;object-fit:cover}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}}
 
@@ -287,10 +292,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <li>Fully insured</li><li>Family run since 2008</li><li>Free, no-obligation quotes</li>
       </ul>
     </div>
-    <div class="pair" role="group" aria-label="Fascia before and after cleaning">
-      <figure><img src="Images/fascia-before.webp" width="800" height="707" alt="Gable fascia board covered in green algae before cleaning"><span class="tag">Before</span></figure>
-      <figure><img src="Images/fascia-after.webp" width="800" height="706" alt="The same fascia board bright white after cleaning" fetchpriority="high"><span class="tag after">After</span></figure>
-    </div>
+    <figure class="portrait"><img src="Images/on-the-job.webp" width="880" height="1100" alt="A Crystal Clean Services window cleaner in a company T-shirt, smiling and holding a water-fed pole on a job" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -392,28 +394,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 
 <section class="areas" id="areas">
   <div class="wrap">
-    <h2>Window cleaners serving South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham and Murton</h2>
+    <h2>Window cleaners serving South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham, Murton and East Durham</h2>
     <p>We work across these areas and the villages and estates around them. Tap your area to see its postcodes and what we do there. Not sure if we cover you? Get in touch and we'll let you know.</p>
     <ul class="area-list">
-      <li><a href="areas/south-tyneside/">South Tyneside<small>NE31–NE36, SR6</small></a></li>
-      <li><a href="areas/south-shields/">South Shields<small>NE33, NE34</small></a></li>
+      <li><a href="areas/south-tyneside/">South Tyneside<small>NE31, NE32, NE34, NE35, NE36, SR6</small></a></li>
+      <li><a href="areas/south-shields/">South Shields<small>NE34</small></a></li>
       <li><a href="areas/jarrow/">Jarrow<small>NE32</small></a></li>
       <li><a href="areas/hebburn/">Hebburn<small>NE31</small></a></li>
       <li><a href="areas/cleadon/">Cleadon<small>SR6</small></a></li>
       <li><a href="areas/boldon/">Boldon<small>NE35, NE36</small></a></li>
       <li><a href="areas/washington/">Washington<small>NE37, NE38</small></a></li>
-      <li><a href="areas/newcastle/">Newcastle<small>NE1–NE7, NE12, NE13, NE15</small></a></li>
-      <li><a href="areas/sunderland/">Sunderland<small>SR1–SR6</small></a></li>
+      <li><a href="areas/newcastle/">Newcastle<small>NE7</small></a></li>
+      <li><a href="areas/sunderland/">Sunderland<small>SR2, SR6</small></a></li>
       <li><a href="areas/seaham/">Seaham<small>SR7</small></a></li>
       <li><a href="areas/murton/">Murton<small>SR7</small></a></li>
+      <li><a href="areas/east-durham/">East Durham<small>DH6</small></a></li>
     </ul>
+    <p class="note">Gutter and fascia cleaning: we'll also consider jobs across most of the North East, so if you're outside these areas, just ask.</p>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap faq">
     <h2>Questions people ask</h2>
-    <details><summary>Which areas do you cover?</summary><p>We cover South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham and Murton.</p></details>
+    <details><summary>Which areas do you cover?</summary><p>We cover South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham, Murton and East Durham. We also consider gutter and fascia cleaning jobs across most of the North East, so please ask.</p></details>
     <details><summary>How much does window cleaning cost?</summary><p>Window cleaning starts from £10. The final price depends on the size and type of your property, so we give you a free quote first.</p></details>
     <details><summary>How much does gutter cleaning cost?</summary><p>Gutter cleaning starts from £80. We clear gutters from the ground with a powerful vacuum system, so most homes don't need ladders.</p></details>
     <details><summary>How much does fascia cleaning cost?</summary><p>Fascia cleaning starts from £70, depending on the size of the property and how much algae and staining there is.</p></details>
@@ -448,7 +452,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
             <select id="eArea" name="area">
               <option value="">Choose your area</option>
               <option>South Tyneside</option><option>South Shields</option><option>Jarrow</option><option>Hebburn</option><option>Cleadon</option><option>Boldon</option><option>Washington</option>
-              <option>Newcastle</option><option>Sunderland</option><option>Seaham</option><option>Murton</option>
+              <option>Newcastle</option><option>Sunderland</option><option>Seaham</option><option>Murton</option><option>East Durham</option>
               <option value="Other">Somewhere else</option>
             </select>
           </div>
@@ -486,7 +490,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Crystal Clean Services. Fully insured family business since 2008. <a href="https://g.page/r/CcrS7bdH_LkEEBM/review" target="_blank" rel="noopener">Leave a review</a></span>
-    <span>Window, gutter and fascia cleaning in South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham and Murton.</span>
+    <span>Window, gutter and fascia cleaning in South Tyneside, South Shields, Jarrow, Hebburn, Cleadon, Boldon, Washington, Newcastle, Sunderland, Seaham, Murton and East Durham.</span>
   </div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
