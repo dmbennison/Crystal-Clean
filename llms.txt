@@ -8,6 +8,11 @@
 - Fascia and soffit cleaning: from £70
 Final prices depend on property size and condition. Quotes are free.
 
+## Service pages
+- Gutter cleaning (from £80): https://dmbennison.github.io/Crystal-Clean/services/gutter-cleaning/
+- Fascia and soffit cleaning (from £70): https://dmbennison.github.io/Crystal-Clean/services/fascia-soffit-cleaning/
+- Window cleaning (from £10): https://dmbennison.github.io/Crystal-Clean/services/window-cleaning/
+
 ## Areas covered (each has its own page with its postcodes)
 - South Tyneside (NE31, NE32, NE34, NE35, NE36, SR6): https://dmbennison.github.io/Crystal-Clean/areas/south-tyneside/
 - South Shields (NE34): https://dmbennison.github.io/Crystal-Clean/areas/south-shields/

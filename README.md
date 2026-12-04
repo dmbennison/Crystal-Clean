@@ -73,8 +73,39 @@ Every area has its own page, linked from the "Areas" section of the home page an
 - Changing which postcodes a page covers means editing its postcode badges, its table, its page title and description, and its
   mentions in `sitemap.xml`, `llms.txt` and the home page tiles.
 
+## Service pages
+
+Each service has its own page, linked from the service cards on the home page, from the "What we clean" cards on every area page,
+and from each other. They are in the sitemap and `llms.txt`.
+
+| Page | From |
+|---|---|
+| `services/window-cleaning/` | £10 |
+| `services/gutter-cleaning/` | £80 |
+| `services/fascia-soffit-cleaning/` | £70 |
+
+- Each has what the service is, how it works, signs you need it, a price, before and after photos where there are some, links to
+  all the area pages, a FAQ and a quote box. The wording only says what the home page already says, plus general advice. If you
+  change a price or a claim on the home page, change it on these pages too.
+- The "Get a free quote" buttons open the home page's enquiry form with that service already ticked (and, on the area pages, the
+  area already chosen).
+
+## Where enquiries come from (lead tracking)
+
+Every page remembers, for that visit only, three short things: the **page the visitor landed on**, a rough **where they came from**
+(`google`, `bing`, `facebook`, `instagram`, `nextdoor`, `yell`, `search`, `other` or `direct`), and a **tag** if the link had
+`?utm_source=something` on the end. If the visitor sends an enquiry, those three values go inside the encrypted enquiry, and Round Book
+shows them and counts them in Reports > Lead sources. Nothing else is recorded: no cookies, no address, no full link, and nothing is sent
+unless the visitor submits the form.
+
+**Use tagged links** wherever you put your website address, so you can tell the sources apart. For example, on Google Business Profile
+use `https://your-address/?utm_source=gbp`, on Facebook `?utm_source=facebook`, on Yell `?utm_source=yell`, on Nextdoor
+`?utm_source=nextdoor`, on a flyer or van `?utm_source=flyer` or `?utm_source=van`. Letters, numbers, `-` and `_` only. (The directory
+checklist has the right link for each.) Google search visits are recognised automatically.
+
 ## Change log
 
+- **2026-12-03** Added three service pages (window, gutter, fascia and soffit cleaning) linked from the home page, the area pages and each other. Added lead tracking: each enquiry now carries the page the visitor landed on, a rough source and an optional `?utm_source=` tag (see above), for Round Book's new Lead sources report. The quote buttons on the service pages open the enquiry form with that service ticked. Sitemap and `llms.txt` list the new pages.
 - **2026-11-28** Coverage corrected to where you actually work: Newcastle NE7 only, South Shields NE34 only, Sunderland SR2 and
   SR6 only (South Tyneside's page and tiles follow). Added an East Durham page (DH6), a tile and a form option for it. Your
   photo is now the home page's main picture, and each area page has its own photo from your jobs (the gutter vacuum photo is on East Durham and Murton). Areas outside the list are
