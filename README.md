@@ -103,8 +103,21 @@ use `https://your-address/?utm_source=gbp`, on Facebook `?utm_source=facebook`, 
 `?utm_source=nextdoor`, on a flyer or van `?utm_source=flyer` or `?utm_source=van`. Letters, numbers, `-` and `_` only. (The directory
 checklist has the right link for each.) Google search visits are recognised automatically.
 
+## Security
+
+What is already in place: enquiries are **encrypted in the visitor's browser** with your public key, so Cloudflare and the website host cannot read them; the enquiry form uses a Turnstile check and per-visitor and daily limits; the special offer banner shows its text as plain text (it cannot run code); the lead tracking keeps three short values for the visit only and nothing else; the pages load no third-party scripts except Turnstile (the bot check), plus Google Fonts for the lettering.
+
+What is up to you (this is where real attacks usually happen):
+- **Two-step sign-in (2FA or a passkey)** on your GitHub account (anyone who gets in can change your website), your Cloudflare account (the worker and its secrets), your domain registrar (it controls where the domain points) and your email (it resets all of them). Use a password manager and a different strong password for each.
+- Set **`ALLOWED_ORIGIN`** on the worker to your website's address(es), and set **`TURNSTILE_SECRET`**, so only your site can use the enquiry form and bots are blocked.
+- Turn on **auto-renew and the transfer lock** on your domain once you have one.
+- Do not put anything private in the special offer banner: visitors can read it.
+
+Known limits: GitHub Pages cannot send extra security headers (such as a Content-Security-Policy), and the pages use Google Fonts, which means visitors' addresses reach Google. Hosting the fonts yourself, or putting Cloudflare in front of the site, would address both; ask if you want that.
+
 ## Change log
 
+- **2026-12-05** Added a Security section above (what is in place and what to do on your accounts). No change to the pages themselves.
 - **2026-12-03** Added three service pages (window, gutter, fascia and soffit cleaning) linked from the home page, the area pages and each other. Added lead tracking: each enquiry now carries the page the visitor landed on, a rough source and an optional `?utm_source=` tag (see above), for Round Book's new Lead sources report. The quote buttons on the service pages open the enquiry form with that service ticked. Sitemap and `llms.txt` list the new pages.
 - **2026-11-28** Coverage corrected to where you actually work: Newcastle NE7 only, South Shields NE34 only, Sunderland SR2 and
   SR6 only (South Tyneside's page and tiles follow). Added an East Durham page (DH6), a tile and a form option for it. Your
