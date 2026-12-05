@@ -67,7 +67,7 @@ Every area has its own page, linked from the "Areas" section of the home page an
 - The enquiry form's area list (the dropdown on the home page) now includes **East Durham**. Round Book (1.374 and later) has it
   in its own list of areas as well.
 - The photo at the top of each page is a real photo of your work, or a before/after pair, from the `Images/` folder
-  (`on-the-job.webp` is the one on the home page, `work-*.webp` are the area page photos; `work-gutter-vacuum.webp` is on the East Durham and Murton pages). The photos have been resized and
+  (`on-the-job-jacket.webp` is the one on the home page, `work-*.webp` are the area page photos; `work-gutter-vacuum.webp` is on the East Durham and Murton pages). The photos have been resized and
   compressed for the web and carry no location data. Only photos of real jobs are used. Don't add stock or AI-generated images next to
   "Real jobs, real results".
 - Changing which postcodes a page covers means editing its postcode badges, its table, its page title and description, and its
@@ -117,6 +117,7 @@ Known limits: GitHub Pages cannot send extra security headers (such as a Content
 
 ## Change log
 
+- **2026-12-05** The home page's main picture is now the photo of you in the blue Crystal Clean jacket (`Images/on-the-job-jacket.webp`). The old photo file has been removed.
 - **2026-12-05** Added a Security section above (what is in place and what to do on your accounts). No change to the pages themselves.
 - **2026-12-03** Added three service pages (window, gutter, fascia and soffit cleaning) linked from the home page, the area pages and each other. Added lead tracking: each enquiry now carries the page the visitor landed on, a rough source and an optional `?utm_source=` tag (see above), for Round Book's new Lead sources report. The quote buttons on the service pages open the enquiry form with that service ticked. Sitemap and `llms.txt` list the new pages.
 - **2026-11-28** Coverage corrected to where you actually work: Newcastle NE7 only, South Shields NE34 only, Sunderland SR2 and
