@@ -171,6 +171,14 @@ nav a:hover{color:var(--sky)}
 @media(max-width:860px){.job{grid-template-columns:1fr;gap:1rem}}
 @media(max-width:480px){.job .pair{grid-template-columns:1fr}}
 
+/* recent work: photos posted from the Round Book app */
+.recent[hidden]{display:none}
+.recent-grid{column-width:230px;column-gap:1rem;margin-top:2rem}
+.recent-grid figure{margin:0 0 1rem;break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.recent-grid figure[hidden]{display:none}
+.recent-grid img{width:100%;height:auto;background:var(--line)}
+.recent-grid figcaption{padding:.7rem .9rem .8rem;font-size:.95rem;color:var(--ink)}
+.recent-more{margin-top:.5rem;background:transparent}
 /* reviews */
 .reviews{background:var(--wash)}
 .quotes{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;margin-top:2rem}
@@ -361,6 +369,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
         <figure><img loading="lazy" src="Images/soffit-after.webp" width="700" height="932" alt="Clean soffit, fascia and gutter corner after cleaning"><span class="tag after">After</span></figure>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="recent" id="recent" hidden>
+  <div class="wrap">
+    <h2>Recent work</h2>
+    <p>Photos from our latest jobs around the North East.</p>
+    <div class="recent-grid" id="recentGrid"></div>
+    <button type="button" class="btn btn-ghost recent-more" id="recentMore" hidden>Show more photos</button>
   </div>
 </section>
 
@@ -616,6 +633,49 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       });
     })
     .catch(function(){ /* no banner */ });
+})();
+
+/* Recent work. The photos and their captions are posted from the Round Book app and kept by the same Cloudflare worker as the
+   enquiry inbox. They are public (everyone can see them), so they are never anything private. This asks for the list, builds each
+   photo with plain text for the caption (it can never run code), and shows the section only when there is at least one. */
+(function(){
+  var cfg = window.ENQUIRY_CONFIG || {};
+  var sec = document.getElementById('recent');
+  if(!sec || !cfg.endpoint || !cfg.inbox || !window.fetch) return;
+  var base = cfg.endpoint.replace(/\/+$/, '') + '/v1/inbox/' + cfg.inbox + '/work';
+  var FIRST = 6;
+  function dim(n){ n = Math.round(Number(n)); return n >= 1 && n <= 4000 ? n : 0; }
+  fetch(base)
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){
+      var items = (j && Array.isArray(j.items)) ? j.items.filter(function(it){
+        return it && /^[a-f0-9]{16}$/.test(String(it.id)) && dim(it.w) && dim(it.h);
+      }) : [];
+      if(!items.length) return;
+      var grid = document.getElementById('recentGrid'), more = document.getElementById('recentMore');
+      items.forEach(function(it, i){
+        var cap = String(it.caption || '').slice(0, 120);
+        var f = document.createElement('figure');
+        if(i >= FIRST) f.hidden = true;
+        var img = new Image();
+        img.loading = 'lazy'; img.decoding = 'async';
+        img.width = dim(it.w); img.height = dim(it.h);
+        img.alt = cap || 'Recent work by Crystal Clean Services';
+        img.src = base + '/' + it.id;
+        f.appendChild(img);
+        if(cap){ var c = document.createElement('figcaption'); c.textContent = cap; f.appendChild(c); }
+        grid.appendChild(f);
+      });
+      if(items.length > FIRST){
+        more.hidden = false;
+        more.addEventListener('click', function(){
+          Array.prototype.forEach.call(grid.querySelectorAll('figure[hidden]'), function(f){ f.hidden = false; });
+          more.hidden = true;
+        });
+      }
+      sec.hidden = false;
+    })
+    .catch(function(){ /* no section */ });
 })();
 </script>
 </body>

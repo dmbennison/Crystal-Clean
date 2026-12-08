@@ -37,6 +37,20 @@ disappears from the site, that file has been replaced by the empty one: copy the
 Enquiries > the cog > Website settings > Copy settings for the website), paste them over everything in the file, and put the
 Turnstile site key back between the quotes.
 
+## Recent work (photos posted from Round Book)
+
+The "Recent work" section on the home page stays hidden until you post a photo, so the site works as before until then.
+You post from the Round Book app: **Marketing > Website photos > Add a photo**, write a caption and tap **Publish on website**
+(or open any customer's photo, tap the menu and choose **Put on my website...**). The same screen lets you change a caption or
+remove a photo. The newest 24 are kept; adding one more removes the oldest. A change can take a minute or two to show.
+
+- It needs the newest `worker.js` on Cloudflare and the website enquiries set up in Round Book (the photos use the same inbox).
+  No change to `enquiry-config.js` and nothing to change on GitHub when you post a photo: the photos are kept by the worker, not here.
+- The home page shows the six newest, with a "Show more photos" button for the rest.
+- Everyone can see these photos, so avoid house numbers, number plates, people's faces and customers' names or addresses in the photo
+  or caption, and ask the customer if in doubt. Round Book saves each photo smaller and removes anything hidden in it, such as where it
+  was taken.
+
 ## Area pages
 
 Every area has its own page, linked from the "Areas" section of the home page and listed in `sitemap.xml` and `llms.txt`:
@@ -111,12 +125,13 @@ What is up to you (this is where real attacks usually happen):
 - **Two-step sign-in (2FA or a passkey)** on your GitHub account (anyone who gets in can change your website), your Cloudflare account (the worker and its secrets), your domain registrar (it controls where the domain points) and your email (it resets all of them). Use a password manager and a different strong password for each.
 - Set **`ALLOWED_ORIGIN`** on the worker to your website's address(es), and set **`TURNSTILE_SECRET`**, so only your site can use the enquiry form and bots are blocked.
 - Turn on **auto-renew and the transfer lock** on your domain once you have one.
-- Do not put anything private in the special offer banner: visitors can read it.
+- Do not put anything private in the special offer banner or the Recent work photos and captions: visitors can read them.
 
 Known limits: GitHub Pages cannot send extra security headers (such as a Content-Security-Policy), and the pages use Google Fonts, which means visitors' addresses reach Google. Hosting the fonts yourself, or putting Cloudflare in front of the site, would address both; ask if you want that.
 
 ## Change log
 
+- **2026-12-08** Added a "Recent work" section to the home page (between "Real jobs, real results" and the reviews). It shows photos and captions posted from Round Book (Marketing > Website photos) and stays hidden until there is at least one. Needs the newest `worker.js`. Nothing else on the site changed.
 - **2026-12-05** The home page's main picture is now the photo of you in the blue Crystal Clean jacket (`Images/on-the-job-jacket.webp`). The old photo file has been removed.
 - **2026-12-05** Added a Security section above (what is in place and what to do on your accounts). No change to the pages themselves.
 - **2026-12-03** Added three service pages (window, gutter, fascia and soffit cleaning) linked from the home page, the area pages and each other. Added lead tracking: each enquiry now carries the page the visitor landed on, a rough source and an optional `?utm_source=` tag (see above), for Round Book's new Lead sources report. The quote buttons on the service pages open the enquiry form with that service ticked. Sitemap and `llms.txt` list the new pages.
