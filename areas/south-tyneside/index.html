@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-page="area-south-tyneside">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Window, Gutter &amp; Fascia Cleaning in South Tyneside (NE31, NE32, NE34, NE35, NE36, SR6) | Crystal Clean</title>
 <meta name="description" content="Window, gutter and fascia cleaning in South Tyneside (NE31, NE32, NE34, NE35, NE36, SR6). Family-run, fully insured since 2008. Windows from £10, gutters from £80, fascias from £70. Free quotes.">
 <link rel="canonical" href="https://dmbennison.github.io/Crystal-Clean/areas/south-tyneside/">
+<script>(function(){try{var k='ccsFirst';if(sessionStorage.getItem(k))return;var q=new URLSearchParams(location.search),h='';try{h=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch(e){}var r=!h||h===location.hostname?'direct':/(^|\.)google\./.test(h)?'google':/(^|\.)bing\./.test(h)?'bing':/(^|\.)(facebook|fb)\./.test(h)?'facebook':/(^|\.)instagram\./.test(h)?'instagram':/(^|\.)nextdoor\./.test(h)?'nextdoor':/(^|\.)yell\./.test(h)?'yell':/(duckduckgo|yahoo|ecosia|startpage)\./.test(h)?'search':'other';sessionStorage.setItem(k,JSON.stringify({lp:document.documentElement.getAttribute('data-page')||'home',ref:r,utm:(q.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,30)}))}catch(e){}})();</script>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#0a4a9e">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
@@ -58,6 +59,13 @@ nav a:hover{color:var(--sky)}
 .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#b80f14}
 .btn-ghost{border-color:var(--blue);color:var(--blue)}.btn-ghost:hover{background:var(--wash)}
 .btn-sm{padding:.55rem 1.1rem;font-size:.95rem}
+.hbtns{display:flex;align-items:center;gap:.5rem}
+.hbtns .btn{white-space:nowrap}
+.hq-short{display:none}
+.bar>a{flex-shrink:0}
+@media(max-width:350px){.hq-call{display:none}header .wrap{padding-left:.7rem;padding-right:.7rem}.hbtns .btn-sm{padding:.45rem .6rem;font-size:.82rem}}
+@media(max-width:620px){.hq-long{display:none}.hq-short{display:inline}.hbtns .btn-sm{padding:.5rem .85rem;font-size:.9rem}.bar{gap:.5rem}.bar>a img{height:36px}}
+@media(max-width:400px){.hbtns{gap:.35rem}.hbtns .btn-sm{padding:.45rem .65rem;font-size:.85rem}.bar>a img{height:30px}}
 @media(max-width:820px){nav{display:none}}
 
 /* hero */
@@ -156,6 +164,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .hero .pair.side{grid-template-columns:1fr 1fr}
 .hero .pair.side img{aspect-ratio:auto}
 @media(max-width:860px){.hero-photo{max-width:440px}}
+.svc h3 a{color:inherit;text-decoration:none}.svc h3 a:hover{text-decoration:underline}
+.steps{counter-reset:s;list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem}
+.steps li{counter-increment:s;position:relative;padding:0 0 0 3rem;color:var(--ink)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-family:var(--display)}
+.signs{margin:1rem 0 0;padding:0 0 0 1.2rem;color:var(--ink)}.signs li{margin:.4rem 0}
+.pricebox{display:inline-flex;align-items:baseline;gap:.5rem;background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:.6rem 1.1rem;margin:1rem 0 0}
+.pricebox b{font-family:var(--display);font-size:1.9rem;color:var(--blue)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0 0}
+.ba figure{margin:0;position:relative}.ba img{width:100%;height:auto;border-radius:12px;display:block}
+@media(max-width:560px){.ba{grid-template-columns:1fr}}
+.more-link{display:inline-block;margin-top:.5rem;font-weight:600}
+.signs + p{margin-top:1rem}
 </style>
 
 <script type="application/ld+json">
@@ -267,7 +287,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <li><a href="../../#areas">All areas</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul></nav>
-    <a class="btn btn-primary btn-sm" href="tel:+447415085860">Call 07415 085860</a>
+    <div class="hbtns">
+      <a class="btn btn-primary btn-sm" href="#contact" data-quote><span class="hq-long">Get a free quote</span><span class="hq-short">Free quote</span></a>
+      <a class="btn btn-ghost btn-sm" href="tel:+447415085860"><span class="hq-call">Call </span><span class="hq-num">07415 085860</span></a>
+    </div>
   </div>
 </header>
 
@@ -318,17 +341,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <p>Pick one service or combine them for a complete refresh. Every job starts with a free quote, so you know the price before we begin.</p>
     <div class="services">
       <article class="svc">
-        <h3>Window cleaning</h3>
+        <h3><a href="../../services/window-cleaning/">Window cleaning</a></h3>
         <div class="price"><small>from</small> £10</div>
         <p class="svc-local">Pure water cleaning for glass, frames and sills, on everything from a Tyneside flat in Hebburn to a semi in Harton.</p>
       </article>
       <article class="svc">
-        <h3>Gutter cleaning</h3>
+        <h3><a href="../../services/gutter-cleaning/">Gutter cleaning</a></h3>
         <div class="price"><small>from</small> £80</div>
         <p class="svc-local">Gutters cleared from the ground with a powerful vacuum, so most homes need no ladders. Terraces, semis and detached houses alike.</p>
       </article>
       <article class="svc">
-        <h3>Fascia cleaning</h3>
+        <h3><a href="../../services/fascia-soffit-cleaning/">Fascia cleaning</a></h3>
         <div class="price"><small>from</small> £70</div>
         <p class="svc-local">Fascias, soffits and guttering exteriors washed back to white, with green algae and grime removed.</p>
       </article>
@@ -372,8 +395,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 <footer>
   <div class="wrap">
     <span>© <span id="y">2026</span> Crystal Clean Services. Fully insured family business since 2008. <a href="https://g.page/r/CcrS7bdH_LkEEBM/review" target="_blank" rel="noopener">Leave a review</a></span>
-    <span><a href="../../">Home</a> · Also covering:</span>
+    <span><a href="../../">Home</a> · <a href="../../services/window-cleaning/">Window cleaning</a> · <a href="../../services/gutter-cleaning/">Gutter cleaning</a> · <a href="../../services/fascia-soffit-cleaning/">Fascia &amp; soffit cleaning</a></span>
   </div>
+  <div class="wrap"><span>Also covering:</span></div>
   <div class="wrap"><ul class="footlinks"><li><a href="../south-shields/">South Shields</a></li><li><a href="../jarrow/">Jarrow</a></li><li><a href="../hebburn/">Hebburn</a></li><li><a href="../cleadon/">Cleadon</a></li><li><a href="../boldon/">Boldon</a></li><li><a href="../washington/">Washington</a></li><li><a href="../newcastle/">Newcastle</a></li><li><a href="../sunderland/">Sunderland</a></li><li><a href="../seaham/">Seaham</a></li><li><a href="../murton/">Murton</a></li><li><a href="../east-durham/">East Durham</a></li></ul></div>
 </footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
@@ -383,9 +407,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
    file the home page uses; if it isn't set up the banner stays hidden and the quote buttons go to the contact box on this page. */
 document.addEventListener("DOMContentLoaded", function(){
   var cfg = window.ENQUIRY_CONFIG || {};
-  var area = document.body.getAttribute('data-area') || '';
+  var area = document.body.getAttribute('data-area') || '', svc = document.body.getAttribute('data-service') || '';
   var formOn = !!(cfg.endpoint && cfg.inbox && cfg.publicKey && window.crypto && crypto.subtle);
-  var enquireHref = '../../?area=' + encodeURIComponent(area) + '#enquire';
+  var qs = []; if(area) qs.push('area=' + encodeURIComponent(area)); if(svc) qs.push('service=' + encodeURIComponent(svc));
+  var enquireHref = '../../' + (qs.length ? '?' + qs.join('&') : '') + '#enquire';
   if(formOn){
     Array.prototype.forEach.call(document.querySelectorAll('[data-quote]'), function(a){ a.setAttribute('href', enquireHref); });
   }
