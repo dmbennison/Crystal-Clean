@@ -37,6 +37,24 @@ disappears from the site, that file has been replaced by the empty one: copy the
 Enquiries > the cog > Website settings > Copy settings for the website), paste them over everything in the file, and put the
 Turnstile site key back between the quotes.
 
+## Photos with a quote request
+
+The enquiry form has an optional **Photos** box: a visitor can add up to 4 photos of the windows, gutters or fascias. Each photo is shrunk
+in their browser (a long side of 1280 pixels, which also removes anything hidden in the original such as where it was taken) and then
+**encrypted with the rest of the enquiry**, so neither Cloudflare nor GitHub can see them. In Round Book the enquiry shows a camera
+count; open it to see the photos, and "Add as customer" or "Make a quote" keeps them with the customer or the quote.
+
+- It needs the newest `worker.js` on Cloudflare **before** this version of the website goes live (the old worker would refuse a request that has photos).
+- A request with no photos is exactly as before.
+- Nothing to set up: no change to `enquiry-config.js`.
+
+## Header buttons
+
+Every page's fixed header has **Get a free quote** next to the phone number. It goes to the enquiry form (with the area or service already
+chosen on the area and service pages), or to the contact box if the form is not set up. On the narrowest phones it shortens to "Free quote"
+and then drops the word "Call", so the phone number always stays visible. The header comes from `gen_data.py` / `gen_services.py` and
+`area_src.css` (the home page has its own copy in `index.html`).
+
 ## Recent work (photos posted from Round Book)
 
 The "Recent work" section on the home page stays hidden until you post a photo, so the site works as before until then.
@@ -119,7 +137,7 @@ checklist has the right link for each.) Google search visits are recognised auto
 
 ## Security
 
-What is already in place: enquiries are **encrypted in the visitor's browser** with your public key, so Cloudflare and the website host cannot read them; the enquiry form uses a Turnstile check and per-visitor and daily limits; the special offer banner shows its text as plain text (it cannot run code); the lead tracking keeps three short values for the visit only and nothing else; the pages load no third-party scripts except Turnstile (the bot check), plus Google Fonts for the lettering.
+What is already in place: enquiries are **encrypted in the visitor's browser** with your public key, so Cloudflare and the website host cannot read them; the enquiry form uses a Turnstile check and per-visitor and daily limits; the special offer banner shows its text as plain text (it cannot run code); the lead tracking keeps three short values for the visit only and nothing else; photos sent with an enquiry are encrypted in the visitor's browser the same way; the pages load no third-party scripts except Turnstile (the bot check), plus Google Fonts for the lettering.
 
 What is up to you (this is where real attacks usually happen):
 - **Two-step sign-in (2FA or a passkey)** on your GitHub account (anyone who gets in can change your website), your Cloudflare account (the worker and its secrets), your domain registrar (it controls where the domain points) and your email (it resets all of them). Use a password manager and a different strong password for each.
@@ -131,6 +149,7 @@ Known limits: GitHub Pages cannot send extra security headers (such as a Content
 
 ## Change log
 
+- **2026-12-09** The fixed header now has a **Get a free quote** button beside the phone number on every page. The enquiry form has an optional Photos box (up to 4, encrypted in the visitor's browser). The area and service pages were regenerated from `gen_data.py` / `gen_services.py`, which also brings the area pages up to date with the lead tracking and the links to the service pages. Needs the newest `worker.js` first.
 - **2026-12-08** Added a "Recent work" section to the home page (between "Real jobs, real results" and the reviews). It shows photos and captions posted from Round Book (Marketing > Website photos) and stays hidden until there is at least one. Needs the newest `worker.js`. Nothing else on the site changed.
 - **2026-12-05** The home page's main picture is now the photo of you in the blue Crystal Clean jacket (`Images/on-the-job-jacket.webp`). The old photo file has been removed.
 - **2026-12-05** Added a Security section above (what is in place and what to do on your accounts). No change to the pages themselves.

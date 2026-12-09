@@ -128,6 +128,13 @@ nav a:hover{color:var(--sky)}
 .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#b80f14}
 .btn-ghost{border-color:var(--blue);color:var(--blue)}.btn-ghost:hover{background:var(--wash)}
 .btn-sm{padding:.55rem 1.1rem;font-size:.95rem}
+.hbtns{display:flex;align-items:center;gap:.5rem}
+.hbtns .btn{white-space:nowrap}
+.hq-short{display:none}
+.bar>a{flex-shrink:0}
+@media(max-width:350px){.hq-call{display:none}header .wrap{padding-left:.7rem;padding-right:.7rem}.hbtns .btn-sm{padding:.45rem .6rem;font-size:.82rem}}
+@media(max-width:620px){.hq-long{display:none}.hq-short{display:inline}.hbtns .btn-sm{padding:.5rem .85rem;font-size:.9rem}.bar{gap:.5rem}.bar>a img{height:36px}}
+@media(max-width:400px){.hbtns{gap:.35rem}.hbtns .btn-sm{padding:.45rem .65rem;font-size:.85rem}.bar>a img{height:30px}}
 @media(max-width:820px){nav{display:none}}
 
 /* hero */
@@ -230,6 +237,14 @@ nav a:hover{color:var(--sky)}
 .checks label{display:flex;align-items:center;gap:.5rem;font-weight:500;color:var(--ink);margin:0;padding:.55rem .95rem;border:1.5px solid #b9c9de;border-radius:999px;cursor:pointer;background:#fff}
 .checks input{width:1.1rem;height:1.1rem;accent-color:var(--blue)}
 .checks label:has(input:checked){border-color:var(--blue);background:var(--wash)}
+/* photos on the enquiry form */
+.efield input[type=file]{width:100%;font:inherit;font-size:.95rem;padding:.45rem;background:#fff;border:1.5px dashed #b9c9de;border-radius:12px}
+.efield input[type=file]:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.eph{list-style:none;display:flex;flex-wrap:wrap;gap:.6rem;margin:.7rem 0 0;padding:0}
+.eph li{position:relative;width:76px;height:76px}
+.eph img{width:100%;height:100%;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.eph button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:1rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.eph button:focus-visible{outline:3px solid var(--sky)}
 .erow{display:grid;grid-template-columns:1fr 1fr;gap:0 1.1rem}
 @media(max-width:620px){.erow{grid-template-columns:1fr}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -285,7 +300,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#enquire" data-enquiry-link>Enquire</a></li>
     </ul></nav>
-    <a class="btn btn-primary btn-sm" href="tel:+447415085860">Call 07415 085860</a>
+    <div class="hbtns">
+      <a class="btn btn-primary btn-sm" href="#contact" id="headQuote" data-quote><span class="hq-long">Get a free quote</span><span class="hq-short">Free quote</span></a>
+      <a class="btn btn-ghost btn-sm" href="tel:+447415085860"><span class="hq-call">Call </span><span class="hq-num">07415 085860</span></a>
+    </div>
   </div>
 </header>
 
@@ -479,6 +497,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
           <div class="efield" id="eOtherWrap" hidden><label for="eOther">Which area?</label><input type="text" id="eOther" name="areaOther" maxlength="80"></div>
         </div>
         <div class="efield"><label for="eMessage">Anything else we should know? <span class="hint">(optional)</span></label><textarea id="eMessage" name="message" maxlength="1500" placeholder="For example: the type of property, a gate code, or when suits you"></textarea></div>
+        <div class="efield" id="ePhotosWrap">
+          <label for="ePhotos">Photos <span class="hint">(optional, up to 4)</span></label>
+          <input type="file" id="ePhotos" accept="image/*" multiple>
+          <p class="hint" style="margin:.3rem 0 0">A few photos of the windows, gutters or fascias help us give you an accurate quote. Please keep people, number plates and house numbers out of them. They are encrypted in your browser, like the rest of your enquiry.</p>
+          <ul class="eph" id="ePhotoList" aria-label="Your photos"></ul>
+          <p class="hint" id="ePhotoMsg" role="status" hidden style="margin:.4rem 0 0"></p>
+        </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="eWebsite" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div id="eTurnstile" style="margin:0 0 1rem"></div>
         <p class="eerror" id="eError" role="alert" hidden></p>
@@ -526,8 +551,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   if(!form || !cfg.endpoint || !cfg.inbox || !cfg.publicKey || !(window.crypto && crypto.subtle)) return; // not set up: the section stays hidden
   section.hidden = false;
   document.getElementById('heroQuote').setAttribute('href', '#enquire');
+  document.getElementById('headQuote').setAttribute('href', '#enquire');
 
   var LABEL = 'round-book-enquiry-v1';
+  var PHOTO_LABEL = 'round-book-enquiry-photo-v1';
   var $ = function(id){ return document.getElementById(id); };
   try{ // arriving from an area page (?area=Jarrow): choose that area for them
     var want = new URLSearchParams(location.search).get('area'), sel = $('eArea');
@@ -535,21 +562,91 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     var wantSvc = new URLSearchParams(location.search).get('service');
     if(wantSvc) Array.prototype.forEach.call(document.querySelectorAll('input[name=service]'), function(i){ if(i.value === wantSvc) i.checked = true; });
   }catch(e){}
-  function b64(bytes){ var s = ''; new Uint8Array(bytes).forEach(function(b){ s += String.fromCharCode(b); }); return btoa(s); }
+  function b64(bytes){ var u = new Uint8Array(bytes), s = ''; for(var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
   function unb64(str){ var s = atob(str), o = new Uint8Array(s.length); for(var i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return o; }
-  async function encrypt(obj){
+  // The key for the text and the key for the photos both come from the same exchange; only the label differs, so they are different keys.
+  async function aesKey(bits, epkRaw, pubRaw, labelText){
+    var label = new TextEncoder().encode(labelText);
+    var all = new Uint8Array(bits.byteLength + epkRaw.length + pubRaw.length + label.length);
+    all.set(new Uint8Array(bits), 0); all.set(epkRaw, bits.byteLength); all.set(pubRaw, bits.byteLength + epkRaw.length); all.set(label, bits.byteLength + epkRaw.length + pubRaw.length);
+    return crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', all), {name:'AES-GCM'}, false, ['encrypt']);
+  }
+  async function encrypt(obj, photoBlobs){
     var enc = new TextEncoder(), label = enc.encode(LABEL), pubRaw = unb64(cfg.publicKey);
     var pub = await crypto.subtle.importKey('raw', pubRaw, {name:'ECDH', namedCurve:'P-256'}, false, []);
     var eph = await crypto.subtle.generateKey({name:'ECDH', namedCurve:'P-256'}, true, ['deriveBits']);
     var bits = await crypto.subtle.deriveBits({name:'ECDH', public: pub}, eph.privateKey, 256);
     var epkRaw = new Uint8Array(await crypto.subtle.exportKey('raw', eph.publicKey));
-    var all = new Uint8Array(bits.byteLength + epkRaw.length + pubRaw.length + label.length);
-    all.set(new Uint8Array(bits), 0); all.set(epkRaw, bits.byteLength); all.set(pubRaw, bits.byteLength + epkRaw.length); all.set(label, bits.byteLength + epkRaw.length + pubRaw.length);
-    var key = await crypto.subtle.importKey('raw', await crypto.subtle.digest('SHA-256', all), {name:'AES-GCM'}, false, ['encrypt']);
+    var key = await aesKey(bits, epkRaw, pubRaw, LABEL);
     var iv = crypto.getRandomValues(new Uint8Array(12));
     var ct = await crypto.subtle.encrypt({name:'AES-GCM', iv: iv, additionalData: label}, key, enc.encode(JSON.stringify(obj)));
-    return { app:'round-book-enquiry', v:1, epk:b64(epkRaw), iv:b64(iv), ct:b64(ct) };
+    var out = { app:'round-book-enquiry', v:1, epk:b64(epkRaw), iv:b64(iv), ct:b64(ct) };
+    if(photoBlobs && photoBlobs.length){
+      var pkey = await aesKey(bits, epkRaw, pubRaw, PHOTO_LABEL);
+      out.photos = [];
+      for(var i = 0; i < photoBlobs.length; i++){
+        var piv = crypto.getRandomValues(new Uint8Array(12));
+        var pct = await crypto.subtle.encrypt({name:'AES-GCM', iv: piv, additionalData: enc.encode(PHOTO_LABEL + ':' + i)}, pkey, await photoBlobs[i].arrayBuffer());
+        out.photos.push({ iv:b64(piv), ct:b64(pct) });
+      }
+    }
+    return out;
   }
+
+  /* Photos (optional): up to 4, each shrunk here in the browser to a long side of about 1280 pixels (which also drops anything hidden in
+     the original, such as where it was taken), then encrypted with the rest of the enquiry before anything is sent. */
+  var MAX_PHOTOS = 4, PHOTO_BYTES = 350 * 1024, picked = [], shrinking = 0;
+  var pInput = $('ePhotos'), pList = $('ePhotoList'), pMsg = $('ePhotoMsg');
+  function photoNote(t){ pMsg.textContent = t || ''; pMsg.hidden = !t; }
+  function shrink(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.onload = function(){
+        var steps = [[1280, .82], [1100, .76], [960, .7], [800, .65]], i = 0;
+        if(!img.naturalWidth || !img.naturalHeight){ URL.revokeObjectURL(url); return reject(new Error('image')); }
+        (function next(){
+          if(i >= steps.length){ URL.revokeObjectURL(url); return reject(new Error('big')); }
+          var d = steps[i][0], q = steps[i][1]; i++;
+          var k = Math.min(1, d / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, 0, 0, w, h);
+          c.toBlob(function(b){
+            if(b && b.type === 'image/jpeg' && b.size <= PHOTO_BYTES){ URL.revokeObjectURL(url); resolve(b); } else next();
+          }, 'image/jpeg', q);
+        })();
+      };
+      img.src = url;
+    });
+  }
+  function renderPhotos(){
+    pList.textContent = '';
+    picked.forEach(function(p, i){
+      var li = document.createElement('li'), im = new Image(), rm = document.createElement('button');
+      im.src = p.url; im.alt = 'Photo ' + (i + 1);
+      rm.type = 'button'; rm.textContent = '\u00d7'; rm.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+      rm.addEventListener('click', function(){ URL.revokeObjectURL(p.url); picked.splice(picked.indexOf(p), 1); renderPhotos(); photoNote(''); });
+      li.appendChild(im); li.appendChild(rm); pList.appendChild(li);
+    });
+    pInput.disabled = picked.length >= MAX_PHOTOS;
+  }
+  pInput.addEventListener('change', async function(){
+    var files = Array.prototype.slice.call(pInput.files || []);
+    pInput.value = '';
+    if(!files.length) return;
+    photoNote('Getting your photos ready\u2026'); shrinking++;
+    var bad = 0, full = false;
+    for(var i = 0; i < files.length; i++){
+      if(picked.length >= MAX_PHOTOS){ full = true; break; }
+      try{ var b = await shrink(files[i]); picked.push({ blob: b, url: URL.createObjectURL(b) }); }catch(e){ bad++; }
+    }
+    shrinking--;
+    renderPhotos();
+    if(bad) photoNote(bad === 1 ? 'One of those files couldn\u2019t be used as a photo.' : bad + ' of those files couldn\u2019t be used as photos.');
+    else if(full) photoNote('You can add up to ' + MAX_PHOTOS + ' photos.');
+    else photoNote('');
+  });
 
   $('eArea').addEventListener('change', function(){
     var other = this.value === 'Other';
@@ -567,6 +664,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   }
 
   function fail(msg){ var e = $('eError'); e.textContent = msg; e.hidden = false; }
+  function failPhotos(){ fail(picked.length ? 'Sorry, that didn\u2019t go through. Try again with fewer or smaller photos, or call or text 07415 085860.' : 'Sorry, that didn\u2019t go through. Please try again, or call or text 07415 085860.'); }
   form.addEventListener('submit', async function(ev){
     ev.preventDefault();
     $('eError').hidden = true;
@@ -585,15 +683,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       token = widget !== null && window.turnstile ? window.turnstile.getResponse(widget) : '';
       if(!token) return fail('Please complete the check above, then send again.');
     }
-    var btn = $('eSend'); btn.disabled = true; btn.textContent = 'Sending\u2026';
+    if(shrinking) return fail('Please wait a moment while your photos are made ready, then send again.');
+    var btn = $('eSend'); btn.disabled = true; btn.textContent = picked.length ? 'Sending photos\u2026' : 'Sending\u2026';
     try{
       var ft = {}; try{ ft = JSON.parse(sessionStorage.getItem('ccsFirst') || '{}') || {}; }catch(e){}
-      var body = await encrypt({ v:1, name:name, phone:phone, email:email, services:services, area:area, areaOther: area === 'Other' ? other : '', message:message, lp:ft.lp || 'home', ref:ft.ref || 'direct', utm:ft.utm || '' });
+      var body = await encrypt({ v:1, name:name, phone:phone, email:email, services:services, area:area, areaOther: area === 'Other' ? other : '', message:message, lp:ft.lp || 'home', ref:ft.ref || 'direct', utm:ft.utm || '' }, picked.map(function(p){ return p.blob; }));
       if(token) body.ts = token;
       var res = await fetch(cfg.endpoint.replace(/\/+$/, '') + '/v1/inbox/' + cfg.inbox, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(body) });
-      if(res.ok){ form.hidden = true; $('eDone').hidden = false; $('eDone').scrollIntoView({block:'center'}); return; }
+      if(res.ok){ picked.forEach(function(p){ URL.revokeObjectURL(p.url); }); picked = []; renderPhotos(); form.hidden = true; $('eDone').hidden = false; $('eDone').scrollIntoView({block:'center'}); return; }
       if(res.status === 429) fail('We\u2019ve had a lot of enquiries from here just now. Please try again later, or call 07415 085860.');
       else if(res.status === 403) fail('The security check didn\u2019t pass. Please try again, or call 07415 085860.');
+      else if(res.status === 413 || res.status === 400) failPhotos();
       else fail('Sorry, that didn\u2019t go through. Please try again, or call or text 07415 085860.');
     }catch(e){
       fail('Sorry, that didn\u2019t go through. Please check your connection, or call or text 07415 085860.');
