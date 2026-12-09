@@ -59,6 +59,13 @@ nav a:hover{color:var(--sky)}
 .btn-primary{background:var(--red);color:#fff}.btn-primary:hover{background:#b80f14}
 .btn-ghost{border-color:var(--blue);color:var(--blue)}.btn-ghost:hover{background:var(--wash)}
 .btn-sm{padding:.55rem 1.1rem;font-size:.95rem}
+.hbtns{display:flex;align-items:center;gap:.5rem}
+.hbtns .btn{white-space:nowrap}
+.hq-short{display:none}
+.bar>a{flex-shrink:0}
+@media(max-width:350px){.hq-call{display:none}header .wrap{padding-left:.7rem;padding-right:.7rem}.hbtns .btn-sm{padding:.45rem .6rem;font-size:.82rem}}
+@media(max-width:620px){.hq-long{display:none}.hq-short{display:inline}.hbtns .btn-sm{padding:.5rem .85rem;font-size:.9rem}.bar{gap:.5rem}.bar>a img{height:36px}}
+@media(max-width:400px){.hbtns{gap:.35rem}.hbtns .btn-sm{padding:.45rem .65rem;font-size:.85rem}.bar>a img{height:30px}}
 @media(max-width:820px){nav{display:none}}
 
 /* hero */
@@ -338,7 +345,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
       <li><a href="../../#areas">Areas</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul></nav>
-    <a class="btn btn-primary btn-sm" href="tel:+447415085860">Call 07415 085860</a>
+    <div class="hbtns">
+      <a class="btn btn-primary btn-sm" href="#contact" data-quote><span class="hq-long">Get a free quote</span><span class="hq-short">Free quote</span></a>
+      <a class="btn btn-ghost btn-sm" href="tel:+447415085860"><span class="hq-call">Call </span><span class="hq-num">07415 085860</span></a>
+    </div>
   </div>
 </header>
 
