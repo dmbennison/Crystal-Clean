@@ -149,6 +149,7 @@ Known limits: GitHub Pages cannot send extra security headers (such as a Content
 
 ## Change log
 
+- **2026-12-10** The three round service pictures (`Images/service-window.webp`, `service-gutter.webp`, `service-fascia.webp`, cut from the flyer and colour-corrected) now appear on the home page and area pages' service cards and above the heading on each service page. They are decorative (no alt text needed: the service name is next to them).
 - **2026-12-09** The fixed header now has a **Get a free quote** button beside the phone number on every page. The enquiry form has an optional Photos box (up to 4, encrypted in the visitor's browser). The area and service pages were regenerated from `gen_data.py` / `gen_services.py`, which also brings the area pages up to date with the lead tracking and the links to the service pages. Needs the newest `worker.js` first.
 - **2026-12-08** Added a "Recent work" section to the home page (between "Real jobs, real results" and the reviews). It shows photos and captions posted from Round Book (Marketing > Website photos) and stays hidden until there is at least one. Needs the newest `worker.js`. Nothing else on the site changed.
 - **2026-12-05** The home page's main picture is now the photo of you in the blue Crystal Clean jacket (`Images/on-the-job-jacket.webp`). The old photo file has been removed.
