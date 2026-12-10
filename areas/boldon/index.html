@@ -165,6 +165,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 .hero .pair.side img{aspect-ratio:auto}
 @media(max-width:860px){.hero-photo{max-width:440px}}
 .svc h3 a{color:inherit;text-decoration:none}.svc h3 a:hover{text-decoration:underline}
+.svc-img{display:block;width:104px;height:104px;margin-bottom:1rem;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line),0 8px 18px rgba(14,39,85,.18)}
+.svc-img img{display:block;width:100%;height:100%;border-radius:50%}
+.h1-img{display:block;width:92px;height:92px;margin:0 0 1.1rem;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line),0 8px 18px rgba(14,39,85,.18)}
+@media(max-width:560px){.h1-img{width:72px;height:72px;margin-bottom:.9rem}}
 .steps{counter-reset:s;list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem}
 .steps li{counter-increment:s;position:relative;padding:0 0 0 3rem;color:var(--ink)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:-.1rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;font-family:var(--display)}
@@ -344,16 +348,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     <p>Pick one service or combine them for a complete refresh. Every job starts with a free quote, so you know the price before we begin.</p>
     <div class="services">
       <article class="svc">
+        <a class="svc-img" href="../../services/window-cleaning/" tabindex="-1" aria-hidden="true"><img src="../../Images/service-window.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></a>
         <h3><a href="../../services/window-cleaning/">Window cleaning</a></h3>
         <div class="price"><small>from</small> £10</div>
         <p class="svc-local">Pure water cleaning for glass, frames and sills, from village terraces to larger family houses.</p>
       </article>
       <article class="svc">
+        <a class="svc-img" href="../../services/gutter-cleaning/" tabindex="-1" aria-hidden="true"><img src="../../Images/service-gutter.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></a>
         <h3><a href="../../services/gutter-cleaning/">Gutter cleaning</a></h3>
         <div class="price"><small>from</small> £80</div>
         <p class="svc-local">Gutters on bigger houses are a long way up and a long way round. We clear them from the ground with a powerful vacuum.</p>
       </article>
       <article class="svc">
+        <a class="svc-img" href="../../services/fascia-soffit-cleaning/" tabindex="-1" aria-hidden="true"><img src="../../Images/service-fascia.webp" width="480" height="480" alt="" loading="lazy" decoding="async"></a>
         <h3><a href="../../services/fascia-soffit-cleaning/">Fascia cleaning</a></h3>
         <div class="price"><small>from</small> £70</div>
         <p class="svc-local">Soffits, fascias and gutter exteriors cleaned back to white, with algae and dirt removed.</p>
