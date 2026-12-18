@@ -491,17 +491,31 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
           </fieldset>
         </div>
         <div class="erow">
-          <div class="efield"><label for="eArea">Your area</label>
-            <select id="eArea" name="area">
-              <option value="">Choose your area</option>
-              <option>South Tyneside</option><option>South Shields</option><option>Jarrow</option><option>Hebburn</option><option>Cleadon</option><option>Boldon</option><option>Washington</option>
-              <option>Newcastle</option><option>Sunderland</option><option>Seaham</option><option>Murton</option><option>East Durham</option>
-              <option value="Other">Somewhere else</option>
+          <div class="efield"><label for="ePostcode">Your postcode</label><input type="text" id="ePostcode" name="postcode" autocomplete="postal-code" maxlength="9" autocapitalize="characters" spellcheck="false" placeholder="e.g. NE34 6XX" required></div>
+          <div class="efield"><label for="eType">Type of property</label>
+            <select id="eType" name="propertyType" required>
+              <option value="">Choose&hellip;</option>
+              <option>Detached</option><option>Semi-detached</option><option>Terraced</option><option>Bungalow</option><option>Flat</option><option>Business</option><option>Other</option>
             </select>
           </div>
-          <div class="efield" id="eOtherWrap" hidden><label for="eOther">Which area?</label><input type="text" id="eOther" name="areaOther" maxlength="80"></div>
         </div>
-        <div class="efield"><label for="eMessage">Anything else we should know? <span class="hint">(optional)</span></label><textarea id="eMessage" name="message" maxlength="1500" placeholder="For example: the type of property, a gate code, or when suits you"></textarea></div>
+        <div class="erow">
+          <div class="efield"><label for="eBeds">Bedrooms</label>
+            <select id="eBeds" name="bedrooms" required>
+              <option value="">Choose&hellip;</option>
+              <option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="6+">6 or more</option>
+            </select>
+          </div>
+          <div class="efield">
+            <fieldset><legend>Do you have a conservatory?</legend>
+              <div class="checks">
+                <label><input type="radio" name="conservatory" value="Yes"> Yes</label>
+                <label><input type="radio" name="conservatory" value="No"> No</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="efield"><label for="eMessage">Anything else we should know? <span class="hint">(optional)</span></label><textarea id="eMessage" name="message" maxlength="1500" placeholder="For example: a gate code, or when suits you"></textarea></div>
         <div class="efield" id="ePhotosWrap">
           <label for="ePhotos">Photos <span class="hint">(optional, up to 4)</span></label>
           <input type="file" id="ePhotos" accept="image/*" multiple>
@@ -561,9 +575,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
   var LABEL = 'round-book-enquiry-v1';
   var PHOTO_LABEL = 'round-book-enquiry-photo-v1';
   var $ = function(id){ return document.getElementById(id); };
-  try{ // arriving from an area page (?area=Jarrow): choose that area for them
-    var want = new URLSearchParams(location.search).get('area'), sel = $('eArea');
-    if(want && sel) for(var k = 0; k < sel.options.length; k++){ if(sel.options[k].value === want){ sel.selectedIndex = k; break; } }
+  // The visitor gives a postcode now, not an area. Arriving from an area page (?area=Jarrow) still tells us which page they came from,
+  // so that is passed on as a hint (only one of our own area names is accepted).
+  var AREAS = ['South Tyneside', 'South Shields', 'Jarrow', 'Hebburn', 'Cleadon', 'Boldon', 'Washington', 'Newcastle', 'Sunderland', 'Seaham', 'Murton', 'East Durham'], areaHint = '';
+  // A full UK postcode, tidied to capitals with the usual space (NE346XX becomes NE34 6XX); '' if it isn't one.
+  function cleanPostcode(v){
+    var p = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return /^[A-Z]{1,2}[0-9][A-Z0-9]?[0-9][A-Z]{2}$/.test(p) ? p.slice(0, -3) + ' ' + p.slice(-3) : '';
+  }
+  try{
+    var want = new URLSearchParams(location.search).get('area');
+    if(want && AREAS.indexOf(want) !== -1) areaHint = want;
     var wantSvc = new URLSearchParams(location.search).get('service');
     if(wantSvc) Array.prototype.forEach.call(document.querySelectorAll('input[name=service]'), function(i){ if(i.value === wantSvc) i.checked = true; });
   }catch(e){}
@@ -653,12 +675,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     else photoNote('');
   });
 
-  $('eArea').addEventListener('change', function(){
-    var other = this.value === 'Other';
-    $('eOtherWrap').hidden = !other;
-    if(other) $('eOther').focus();
-  });
-
   var widget = null;
   if(cfg.turnstileSiteKey){
     var s = document.createElement('script');
@@ -675,13 +691,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     $('eError').hidden = true;
     var name = $('eName').value.trim(), phone = $('ePhone').value.trim(), email = $('eEmail').value.trim();
     var services = Array.prototype.map.call(form.querySelectorAll('input[name=service]:checked'), function(i){ return i.value; });
-    var area = $('eArea').value, other = $('eOther').value.trim(), message = $('eMessage').value.trim();
+    var postcode = cleanPostcode($('ePostcode').value), ptype = $('eType').value, beds = $('eBeds').value, cons = form.querySelector('input[name=conservatory]:checked'), message = $('eMessage').value.trim();
     if(!name) return fail('Please tell us your name.');
     if(!phone && !email) return fail('Please give a phone number or an email so we can reply.');
     if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('That email address doesn\u2019t look right.');
     if(!services.length) return fail('Please choose at least one service.');
-    if(!area) return fail('Please choose your area.');
-    if(area === 'Other' && !other) return fail('Please tell us which area you are in.');
+    if(!postcode) return fail('Please enter your full postcode, for example NE34 6XX.');
+    if(!ptype) return fail('Please choose your type of property.');
+    if(!beds) return fail('Please choose how many bedrooms you have.');
+    if(!cons) return fail('Please say whether you have a conservatory.');
     if($('eWebsite').value){ form.hidden = true; $('eDone').hidden = false; return; } // a bot filled the hidden box: look as if it worked
     var token = '';
     if(cfg.turnstileSiteKey){
@@ -692,7 +710,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
     var btn = $('eSend'); btn.disabled = true; btn.textContent = picked.length ? 'Sending photos\u2026' : 'Sending\u2026';
     try{
       var ft = {}; try{ ft = JSON.parse(sessionStorage.getItem('ccsFirst') || '{}') || {}; }catch(e){}
-      var body = await encrypt({ v:1, name:name, phone:phone, email:email, services:services, area:area, areaOther: area === 'Other' ? other : '', message:message, lp:ft.lp || 'home', ref:ft.ref || 'direct', utm:ft.utm || '' }, picked.map(function(p){ return p.blob; }));
+      var body = await encrypt({ v:1, name:name, phone:phone, email:email, services:services, area:areaHint, areaOther:'', postcode:postcode, propertyType:ptype, bedrooms:beds, conservatory:cons.value, message:message, lp:ft.lp || 'home', ref:ft.ref || 'direct', utm:ft.utm || '' }, picked.map(function(p){ return p.blob; }));
       if(token) body.ts = token;
       var res = await fetch(cfg.endpoint.replace(/\/+$/, '') + '/v1/inbox/' + cfg.inbox, { method:'POST', headers:{'Content-Type':'text/plain'}, body: JSON.stringify(body) });
       if(res.ok){ picked.forEach(function(p){ URL.revokeObjectURL(p.url); }); picked = []; renderPhotos(); form.hidden = true; $('eDone').hidden = false; $('eDone').scrollIntoView({block:'center'}); return; }

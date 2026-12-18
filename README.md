@@ -19,6 +19,14 @@ Live address: https://dmbennison.github.io/Crystal-Clean/
 The form in the "Send us an enquiry" section stays hidden until it is set up, so the site works as before until then.
 Each enquiry is encrypted in the visitor's browser with a public key, and only the Round Book app can read it.
 
+The form asks for: name, phone and/or email, the services wanted, their **postcode** (a full UK postcode, tidied to capitals with the usual
+space), the **type of property** (Detached, Semi-detached, Terraced, Bungalow, Flat, Business, Other), the **number of bedrooms** (Studio, 1 to 5,
+6 or more) and whether they have a **conservatory** (Yes / No), then an optional message and up to 4 photos. Postcode, property type,
+bedrooms and conservatory are required, so every enquiry has what is needed to price it. In Round Book they show on the enquiry, and
+"Add as customer" / "Make a quote" fill in the property type and the Conservatory add-on (postcode and bedrooms go in the notes). It
+needs Round Book 1.390 or later to show them; the worker needs no change. The old "Your area" choice is gone: arriving from an area
+page still tells Round Book which area page the visitor came from.
+
 1. **Update the Cloudflare worker** with the newest `worker.js` (it gains the enquiry inbox) and Deploy.
 2. **Turnstile (stops bots, free):** Cloudflare dashboard > Turnstile > Add widget. Hostname `dmbennison.github.io`
    (add your own domain too when you buy one). Copy the **Site key** and the **Secret key**.
@@ -51,7 +59,7 @@ count; open it to see the photos, and "Add as customer" or "Make a quote" keeps 
 ## Header buttons
 
 Every page's fixed header has **Get a free quote** next to the phone number. It goes to the enquiry form (with the area or service already
-chosen on the area and service pages), or to the contact box if the form is not set up. On the narrowest phones it shortens to "Free quote"
+chosen on the area and service pages: the service ticked, the area passed on), or to the contact box if the form is not set up. On the narrowest phones it shortens to "Free quote"
 and then drops the word "Call", so the phone number always stays visible. The header comes from `gen_data.py` / `gen_services.py` and
 `area_src.css` (the home page has its own copy in `index.html`).
 
@@ -94,10 +102,9 @@ Every area has its own page, linked from the "Areas" section of the home page an
 - Each page is self-contained: its styling and its small script are inside the page itself, so there is nothing else to download
   but the photo, which keeps the pages quick to load. The fonts load in the background so they never hold up the page.
 - The special offer banner (set from Round Book) shows on the area pages too, and the "Get a free quote" buttons take the visitor
-  to the home page's enquiry form with their area already chosen. Both use `enquiry-config.js` in the main folder, so there is
+  to the home page's enquiry form (the area page they came from is passed on to Round Book). Both use `enquiry-config.js` in the main folder, so there is
   nothing extra to set up. Without it, the buttons go to the contact box on the page.
-- The enquiry form's area list (the dropdown on the home page) now includes **East Durham**. Round Book (1.374 and later) has it
-  in its own list of areas as well.
+- East Durham is one of the areas (an area page and an area Round Book knows). The home page's enquiry form no longer has an area list: it asks for a postcode.
 - The photo at the top of each page is a real photo of your work, or a before/after pair, from the `Images/` folder
   (`on-the-job-jacket.webp` is the one on the home page, `work-*.webp` are the area page photos; `work-gutter-vacuum.webp` is on the East Durham and Murton pages). The photos have been resized and
   compressed for the web and carry no location data. Only photos of real jobs are used. Don't add stock or AI-generated images next to
@@ -120,7 +127,7 @@ and from each other. They are in the sitemap and `llms.txt`.
   all the area pages, a FAQ and a quote box. The wording only says what the home page already says, plus general advice. If you
   change a price or a claim on the home page, change it on these pages too.
 - The "Get a free quote" buttons open the home page's enquiry form with that service already ticked (and, on the area pages, the
-  area already chosen).
+  area page is passed on as a hint).
 
 ## Where enquiries come from (lead tracking)
 
@@ -149,6 +156,7 @@ Known limits: GitHub Pages cannot send extra security headers (such as a Content
 
 ## Change log
 
+- **2026-12-17** The enquiry form now asks for a postcode (instead of choosing an area), the type of property, the number of bedrooms and whether there is a conservatory. Needs Round Book 1.390 to show them. No change to the worker.
 - **2026-12-10** The three round service pictures (`Images/service-window.webp`, `service-gutter.webp`, `service-fascia.webp`, cut from the flyer and colour-corrected) now appear on the home page and area pages' service cards and above the heading on each service page. They are decorative (no alt text needed: the service name is next to them).
 - **2026-12-09** The fixed header now has a **Get a free quote** button beside the phone number on every page. The enquiry form has an optional Photos box (up to 4, encrypted in the visitor's browser). The area and service pages were regenerated from `gen_data.py` / `gen_services.py`, which also brings the area pages up to date with the lead tracking and the links to the service pages. Needs the newest `worker.js` first.
 - **2026-12-08** Added a "Recent work" section to the home page (between "Real jobs, real results" and the reviews). It shows photos and captions posted from Round Book (Marketing > Website photos) and stays hidden until there is at least one. Needs the newest `worker.js`. Nothing else on the site changed.
